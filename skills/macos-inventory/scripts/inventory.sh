@@ -146,10 +146,23 @@ print(json.dumps(out, indent=2))
   else
     echo '{"error":"brew list casks failed"}' > "$OUT/brew_casks.json"; FAILURES+=("brew_casks.json")
   fi
+  # Capture outdated packages — these are the most likely to have CVEs
+  log "capturing: brew outdated"
+  if brew outdated --json=v2 2>/dev/null > "$OUT/brew_outdated.json"; then
+    OUTDATED_COUNT=$(/usr/bin/python3 -c "
+import json, sys
+d = json.load(open('$OUT/brew_outdated.json'))
+print(len(d.get('formulae', [])) + len(d.get('casks', [])))
+" 2>/dev/null || echo "?")
+    SUCCESSES+=("brew_outdated.json"); log "  ok -> brew_outdated.json ($OUTDATED_COUNT outdated)"
+  else
+    echo '{"error":"brew outdated failed"}' > "$OUT/brew_outdated.json"; FAILURES+=("brew_outdated.json")
+  fi
 else
   log "  skip: brew not installed"
   echo '{"error":"brew not installed"}' > "$OUT/brew_formulas.json"
   echo '{"error":"brew not installed"}' > "$OUT/brew_casks.json"
+  echo '{"error":"brew not installed"}' > "$OUT/brew_outdated.json"
 fi
 
 # --- 4. pip / pip3 -----------------------------------------------------------
