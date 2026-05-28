@@ -1,0 +1,145 @@
+================================================================================
+INSTRUCTIONS: Take Fresh Snapshot and Compare to Baseline
+================================================================================
+
+CURRENT SITUATION:
+- You have a baseline inventory system set up in ~/SecurityAudit/baseline/
+- The baseline contains the macos_inventory.sh script and analysis tools
+- We are ready to take a fresh snapshot to compare changes
+
+STEP 1: TAKE THE FRESH SNAPSHOT
+================================================================================
+
+Open Terminal and run this command:
+
+    bash ~/SecurityAudit/baseline/macos_inventory.sh
+
+This will:
+  - Take 30-60 seconds
+  - Collect system information from 15 categories
+  - Create a new timestamped directory in ~/SecurityAudit/snapshots/
+  - Generate 15 detailed snapshot files
+
+Expected output:
+  === macOS Security Audit: Baseline Inventory ===
+  Timestamp: 2026-05-21T...
+  
+  [✓] System information
+  [✓] User and account information
+  [✓] Network configuration
+  [✓] Installed applications
+  [✓] Homebrew packages
+  [✓] Mac App Store applications
+  [✓] npm global packages
+  [✓] Python pip packages
+  [✓] Security and privacy settings
+  [✓] Browser extensions
+  [✓] Startup services
+  [✓] Filesystem permissions
+  [✓] System logs
+  [✓] Updates and patches
+  [✓] Hardware security
+  
+  === Baseline Inventory Complete ===
+  Snapshot saved to: /Users/USERNAME/SecurityAudit/snapshots/2026-05-21T14-30-45Z/
+  Generated files:
+  00_SNAPSHOT_SUMMARY.txt
+  01_system_info.txt
+  ... (15 files total)
+
+STEP 2: REVIEW THE NEW SNAPSHOT
+================================================================================
+
+Open the snapshots folder:
+
+    open ~/SecurityAudit/snapshots/
+
+Navigate to the newest folder (highest timestamp).
+
+Key files to review:
+  - 00_SNAPSHOT_SUMMARY.txt     Overview of snapshot
+  - 01_system_info.txt          macOS version and hardware
+  - 02_users_accounts.txt       User accounts
+  - 03_network_config.txt       Network and firewall
+  - 04_applications.txt         Installed applications
+  - 09_security_privacy.txt     Security settings
+
+Check for anything unexpected or unusual.
+
+STEP 3: COMPARE TO BASELINE (IF ONE EXISTS)
+================================================================================
+
+Check if you have a previous baseline to compare:
+
+    ls -la ~/SecurityAudit/snapshots/
+
+If you have multiple snapshots, you can compare them:
+
+    python3 ~/SecurityAudit/baseline/analyze_snapshot.py list
+
+This will show all your snapshots numbered from most recent (0) to oldest.
+
+To compare the two most recent:
+
+    python3 ~/SecurityAudit/baseline/analyze_snapshot.py compare
+
+To see detailed changes in a specific category:
+
+    diff ~/SecurityAudit/snapshots/SNAPSHOT1/04_applications.txt \
+         ~/SecurityAudit/snapshots/SNAPSHOT2/04_applications.txt
+
+STEP 4: DOCUMENT FINDINGS
+================================================================================
+
+Save any interesting findings to:
+    ~/SecurityAudit/reports/findings_2026-05-21.txt
+
+Example findings to document:
+  - New applications installed
+  - New user accounts created
+  - Network configuration changes
+  - Security setting modifications
+  - Unexpected services or processes
+
+TROUBLESHOOTING
+================================================================================
+
+If the script doesn't run:
+
+1. Make it executable:
+   chmod +x ~/SecurityAudit/baseline/macos_inventory.sh
+
+2. Run it again:
+   bash ~/SecurityAudit/baseline/macos_inventory.sh
+
+If you see "Permission denied" errors during execution:
+  - This is normal - the script skips items it can't access
+  - To get more complete data, try with sudo:
+    sudo bash ~/SecurityAudit/baseline/macos_inventory.sh
+
+If Python comparison fails:
+  - Verify Python 3 is installed:
+    python3 --version
+  - If not: brew install python3
+
+NEXT STEPS
+================================================================================
+
+After taking this snapshot:
+
+1. Review the generated files
+2. Note any unexpected entries
+3. Compare with previous snapshots if available
+4. Document findings in ~/SecurityAudit/reports/
+5. Schedule regular snapshots (daily or weekly)
+
+For automation, add to crontab:
+  crontab -e
+  Add: 0 2 * * * bash ~/SecurityAudit/baseline/macos_inventory.sh
+
+This runs the inventory daily at 2 AM.
+
+================================================================================
+Ready? Open Terminal and run:
+    bash ~/SecurityAudit/baseline/macos_inventory.sh
+================================================================================

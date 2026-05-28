@@ -1,0 +1,26 @@
+{
+  "skill_name": "macos-inventory",
+  "evals": [
+    {
+      "id": 0,
+      "name": "first-baseline-snapshot",
+      "prompt": "I just set up my SecurityAudit folder at ~/SecurityAudit (mounted; it exists with empty baseline/snapshots/scans/reports subfolders). Take a baseline inventory of my Mac so I have a starting reference.",
+      "expected_output": "Claude copies inventory.sh into ~/SecurityAudit/ (or otherwise gives the user a runnable command pointing at the canonical script), explains --baseline mode, gives a single copy-pasteable command line, and waits for the user to report it ran. Does NOT try to run system_profiler/brew commands itself from Cowork's Linux sandbox.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "routine-resnapshot-with-diff-intent",
+      "prompt": "I already have a baseline in ~/SecurityAudit/baseline/. Can you take a fresh snapshot of what's installed so we can see what changed since the baseline?",
+      "expected_output": "Claude picks --snapshot mode (not --baseline), copies inventory.sh, gives the snapshot command, and surfaces the intent to diff afterward. The fixture has a baseline dir present, so 'auto' mode would also pick snapshot.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "parse-existing-snapshot",
+      "prompt": "I already ran inventory.sh. The output is at ~/SecurityAudit/snapshots/2026-05-21T09-55-00Z/. Give me a concise summary of what's there and flag anything that looks off.",
+      "expected_output": "Claude uses summarize.py (or equivalent direct JSON parsing) to read the snapshot. Surfaces app count, brew counts, AND the specific 'OldThing' (unsigned, 2022) and 'UserApp' (~/Applications) findings. Does NOT re-deploy inventory.sh — it's already run.",
+      "files": ["fixtures/post_run_snapshot/snapshots/2026-05-21T09-55-00Z/"]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# ── Scan output (real data, never commit) ──────────────────────────────────
+baseline/
+scans/
+snapshots/
+reports/
+
+# ── Skill build artifacts ───────────────────────────────────────────────────
+dist/
+*.skill
+
+# ── Node ─────────────────────────────────────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ── macOS ────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+nohup.out
+
+# ── Eval workspace data (large fixture snapshots live here) ──────────────────
+skills/macos-inventory-workspace/
